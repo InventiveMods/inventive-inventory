@@ -31,8 +31,6 @@ public class ProfileHandler {
     private static final String PROFILES_FILE = "profiles.json";
     public static final Path PROFILES_PATH = ConfigManager.CONFIG_PATH.resolve(PROFILES_FILE);
     private static final List<Profile> profiles = new ArrayList<>();
-    // Profiles that could not be loaded. Kept as raw JSON so that save() doesn't erase them from the file.
-    private static final List<JsonElement> unloadableProfiles = new ArrayList<>();
 
     public static void create(String name, String key) {
         if (InventiveInventoryClient.getPlayer().isCreative() || ConfigManager.PROFILES_STATUS.is(Status.DISABLED))
@@ -142,13 +140,11 @@ public class ProfileHandler {
 
     public static void init() {
         profiles.clear();
-        unloadableProfiles.clear();
         for (JsonElement jsonElement : getJsonProfiles()) {
             try {
                 profiles.add(profileFromJson(jsonElement.getAsJsonObject()));
             } catch (RuntimeException e) {
                 InventiveInventoryClient.LOGGER.error("Could not load a profile, skipping it: {}", jsonElement, e);
-                unloadableProfiles.add(jsonElement);
             }
         }
     }
@@ -172,7 +168,6 @@ public class ProfileHandler {
         for (Profile profile : profiles) {
             jsonArray.add(profile.getAsJsonObject());
         }
-        unloadableProfiles.forEach(jsonArray::add);
         return jsonArray;
     }
 }
