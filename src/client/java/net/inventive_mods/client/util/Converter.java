@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -71,7 +70,8 @@ public class Converter {
                 Registry<Enchantment> enchantmentRegistry = opt.get();
                 for (JsonElement enchantmentElement : stackJson.getAsJsonObject("components").get("enchantments").getAsJsonArray()) {
                     JsonObject enchantmentObject = enchantmentElement.getAsJsonObject();
-                    Enchantment enchantment = enchantmentRegistry.getValue(Identifier.withDefaultNamespace(enchantmentObject.get("id").getAsString()));
+                    Identifier enchantmentId = Identifier.tryParse(enchantmentObject.get("id").getAsString());
+                    Enchantment enchantment = enchantmentId == null ? null : enchantmentRegistry.getValue(enchantmentId);
                     if (enchantment != null) {
                         enchantmentBuilder.set(enchantmentRegistry.wrapAsHolder(enchantment), enchantmentObject.get("lvl").getAsInt());
                     }
@@ -84,9 +84,10 @@ public class Converter {
             Optional<Registry<Potion>> opt = InventiveInventoryClient.getRegistryManager().lookup(Registries.POTION);
             if (opt.isPresent()) {
                 Registry<Potion> potionRegistry = opt.get();
-                Potion potion = potionRegistry.getValue(Identifier.withDefaultNamespace(stackJson.getAsJsonObject("components").get("potion").getAsString()));
+                Identifier potionId = Identifier.tryParse(stackJson.getAsJsonObject("components").get("potion").getAsString());
+                Potion potion = potionId == null ? null : potionRegistry.getValue(potionId);
                 if (potion != null) {
-                    item = PotionContents.createItemStack(Items.POTION, potionRegistry.wrapAsHolder(potion));
+                    componentBuilder.set(DataComponents.POTION_CONTENTS, new PotionContents(potionRegistry.wrapAsHolder(potion)));
                 }
             }
         }
