@@ -149,6 +149,10 @@ public class ProfileHandler {
         }
     }
 
+    public static void reset() {
+        profiles.clear();
+    }
+
     private static Profile profileFromJson(JsonObject jsonObject) {
         // The id has to match the index in the list, which differs from the saved id if a previous profile was skipped.
         int id = profiles.size();
