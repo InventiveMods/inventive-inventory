@@ -72,18 +72,18 @@ public abstract class ScreenTab extends OptionsList {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             if (this.children.size() == 1) {
                 AbstractWidget widget = this.children.getFirst();
                 widget.setPosition(this.screen.width / 2 - widget.getWidth() / 2, this.getContentY());
-                widget.extractRenderState(graphics, mouseX, mouseY, a);
+                widget.extractRenderState(graphics);
             } else {
                 int xOffset = 0;
                 int x = this.screen.width / 2 - 155;
 
                 for (AbstractWidget widget : this.children) {
                     widget.setPosition(x + xOffset, this.getContentY());
-                    widget.extractRenderState(graphics, mouseX, mouseY, a);
+                    widget.extractRenderState(graphics);
                     xOffset += 160;
                 }
             }

@@ -18,7 +18,7 @@ public class ConfigLockedSlotWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         Drawer.drawLockedSlot(graphics, this.texture, this.option, this.getX() + this.getWidth() / 2 - 10, this.getY());
     }
 }

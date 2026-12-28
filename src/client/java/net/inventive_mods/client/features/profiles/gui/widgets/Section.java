@@ -9,7 +9,7 @@ import net.inventive_mods.client.util.mouse.MouseLocation;
 import net.inventive_mods.client.util.tooltips.TooltipBuilder;
 import net.inventive_mods.client.util.tooltips.TooltipType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -88,9 +88,9 @@ public class Section {
         this.iconY = middleY - 8;
 
         if (this.profile == null) {
-            context.blit(RenderPipelines.GUI_TEXTURED, Textures.PLUS, iconX, iconY, 0, 0, 16, 16, 16, 16);
+            context.blit(GuiPipeline.TEXTURED, Textures.PLUS, iconX, iconY, 0, 0, 16, 16, 16, 16);
         } else if (this.profile.getDisplayStack().isEmpty()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, Textures.TOOLS, iconX, iconY, 0, 0, 16, 16, 16, 16);
+            context.blit(GuiPipeline.TEXTURED, Textures.TOOLS, iconX, iconY, 0, 0, 16, 16, 16, 16);
         } else context.item(this.profile.getDisplayStack(), iconX, iconY);
     }
 

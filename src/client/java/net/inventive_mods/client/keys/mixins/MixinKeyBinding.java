@@ -50,7 +50,7 @@ public class MixinKeyBinding {
     private static void checkForAutomaticRefillingHandlerKeys(InputConstants.Key key, CallbackInfo ci) {
         Options options = InventiveInventoryClient.getClient().options;
 
-        KeyEvent keyInput = new KeyEvent(key.getValue(), key.getValue(), 0);
+         KeyEvent keyInput = new KeyEvent(key.getValue(), key.getValue(), 0, false);
         MouseButtonEvent click = new MouseButtonEvent(0, 0, new MouseButtonInfo(key.getValue(), 0));
 
         if (options.keyAttack.matchesMouse(click) || options.keyAttack.matches(keyInput) ||
