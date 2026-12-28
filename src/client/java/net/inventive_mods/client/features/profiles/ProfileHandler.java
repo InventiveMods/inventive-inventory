@@ -141,14 +141,22 @@ public class ProfileHandler {
     public static void init() {
         profiles.clear();
         for (JsonElement jsonElement : getJsonProfiles()) {
-            JsonObject jsonObject = jsonElement.getAsJsonObject();
-            int id = jsonObject.getAsJsonPrimitive("id").getAsInt();
-            String name = jsonObject.getAsJsonPrimitive("name").getAsString();
-            String key = jsonObject.getAsJsonPrimitive("key").getAsString();
-            JsonObject displayStack = jsonObject.getAsJsonObject("display_stack");
-            JsonArray savedSlots = jsonObject.getAsJsonArray("saved_slots");
-            profiles.add(new Profile(id, name, key, displayStack, savedSlots));
+            try {
+                profiles.add(profileFromJson(jsonElement.getAsJsonObject()));
+            } catch (RuntimeException e) {
+                InventiveInventoryClient.LOGGER.error("Could not load a profile, skipping it: {}", jsonElement, e);
+            }
         }
+    }
+
+    private static Profile profileFromJson(JsonObject jsonObject) {
+        // The id has to match the index in the list, which differs from the saved id if a previous profile was skipped.
+        int id = profiles.size();
+        String name = jsonObject.getAsJsonPrimitive("name").getAsString();
+        String key = jsonObject.getAsJsonPrimitive("key").getAsString();
+        JsonObject displayStack = jsonObject.getAsJsonObject("display_stack");
+        JsonArray savedSlots = jsonObject.getAsJsonArray("saved_slots");
+        return new Profile(id, name, key, displayStack, savedSlots);
     }
 
     private static JsonArray getJsonProfiles() {
