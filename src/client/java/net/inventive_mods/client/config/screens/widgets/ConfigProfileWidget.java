@@ -59,9 +59,9 @@ public class ConfigProfileWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         this.horizontal.setPosition(this.getX(), this.getY());
-        this.horizontal.visitWidgets(widget -> widget.extractRenderState(graphics, mouseX, mouseY, a));
+        this.horizontal.visitWidgets(widget -> widget.extractRenderState(graphics));
     }
 
     public void updateProfile() {
@@ -130,7 +130,9 @@ public class ConfigProfileWidget extends BaseWidget {
         }
 
         @Override
-        protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             Drawer.drawProfileHotbar(graphics, this.getX(), this.getY());
 
             int slotY = this.getY() + 2;

@@ -16,6 +16,7 @@ public class ConnectionEvents {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             LockedSlotsHandler.reset();
             LockedSlotsHandler.schedulerStarted = false;
+            ProfileHandler.reset();
         });
     }
 }

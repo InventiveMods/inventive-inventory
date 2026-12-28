@@ -44,13 +44,13 @@ public class ColorPickerWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         this.vertical.setPosition(this.getX(), this.getY());
         this.vertical.visitChildren(widget -> {
             if (widget instanceof AbstractWidget)
-                ((AbstractWidget) widget).extractRenderState(graphics, mouseX, mouseY, a);
+                ((AbstractWidget) widget).extractRenderState(graphics);
             else if (widget instanceof LinearLayout)
-                widget.visitWidgets(innerWidget -> innerWidget.extractRenderState(graphics, mouseX, mouseY, a));
+                widget.visitWidgets(innerWidget -> innerWidget.extractRenderState(graphics));
         });
     }
 

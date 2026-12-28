@@ -9,7 +9,6 @@ import net.inventive_mods.client.util.Drawer;
 import net.inventive_mods.client.util.InteractionHandler;
 import net.inventive_mods.client.util.slots.PlayerSlots;
 import net.inventive_mods.client.util.slots.SlotTypes;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +20,7 @@ public class ItemCounterHudElement implements HudElement {
     public static Identifier IDENTIFIER = Identifier.fromNamespaceAndPath(InventiveInventoryClient.MOD_ID, "item_counter_hud_element");
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, @NonNull DeltaTracker tickCounter) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
         if (ConfigManager.ITEM_COUNTER_STATUS.is(Status.DISABLED) || (InventiveInventoryClient.getPlayer() != null && InventiveInventoryClient.getPlayer().isCreative()))
             return;
 

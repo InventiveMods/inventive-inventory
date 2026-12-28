@@ -15,7 +15,7 @@ public class ConfigItemCounterSlotWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         int slotX = this.getX() + this.getWidth() / 2 - 25;
         Drawer.drawTexture(graphics, Textures.HOTBAR_SLOT, slotX, this.getY(), 20);
         Drawer.drawItemCounter(graphics, slotX + 2, this.getY() + 2, 128, Items.DIAMOND);

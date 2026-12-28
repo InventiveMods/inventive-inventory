@@ -6,7 +6,7 @@ import net.inventive_mods.client.config.enums.locked_slots.Style;
 import net.inventive_mods.client.config.options.ConfigOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,15 +25,15 @@ public class Drawer {
     }
 
     public static void drawTexture(GuiGraphicsExtractor context, Identifier texture, int x, int y, int size) {
-        context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, size, size);
+        context.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, size, size);
     }
 
     public static void drawProfileHotbar(GuiGraphicsExtractor context, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, Textures.HOTBAR, x, y, 0, 0, 205, 20, 205, 20);
+        context.blit(GuiPipeline.TEXTURED, Textures.HOTBAR, x, y, 0, 0, 205, 20, 205, 20);
     }
 
     public static void drawLockedSlot(GuiGraphicsExtractor context, Identifier texture, ConfigOption<Integer> option, int x, int y) {
-        context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, 20, 20, 20, 20);
+        context.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, 20, 20, 20, 20);
         Drawer.drawSlotBackground(context, x + 2, y + 2, option.getValue(), ConfigManager.LOCKED_SLOT_STYLE.is(Style.OUTLINED));
         if (ConfigManager.SHOW_LOCK.is(true)) Drawer.drawTexture(context, Textures.LOCK, x + 14, y, 8);
     }

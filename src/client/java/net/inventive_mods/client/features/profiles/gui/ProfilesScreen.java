@@ -43,17 +43,17 @@ public class ProfilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        this.mouseX = mouseX;
-        this.mouseY = mouseY;
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+        this.mouseX = context.mouseX();
+        this.mouseY = context.mouseY();
 
         for (Section section : sections) {
-            section.drawBackground(context, section.isHovered(mouseX, mouseY));
+            section.drawBackground(context, section.isHovered(this.mouseX, this.mouseY));
         }
 
         for (Section section : sections) {
             section.drawIcon(context);
-            section.drawTooltips(context, mouseX, mouseY);
+            section.drawTooltips(context, this.mouseX, this.mouseY);
         }
     }
 

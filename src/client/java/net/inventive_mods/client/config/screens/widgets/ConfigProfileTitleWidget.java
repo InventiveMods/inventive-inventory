@@ -26,8 +26,8 @@ public class ConfigProfileTitleWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         this.horizontal.setPosition(this.getX(), this.getY());
-        this.horizontal.visitWidgets(widget -> widget.extractRenderState(graphics, mouseX, mouseY, a));
+        this.horizontal.visitWidgets(widget -> widget.extractRenderState(graphics));
     }
 }
